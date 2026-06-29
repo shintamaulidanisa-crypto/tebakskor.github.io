@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚽ Tebak Skor FIFA World Cup 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span>⚽ FIFA WORLD CUP 2026 · USA · CANADA · MEXICO · 11 JUN – 19 JUL 2026</span>
+    <span>🏆 FINAL: 19 JULI 2026 · METLIFE STADIUM, NEW JERSEY</span>
+    <span>🌍 48 TIM · 104 PERTANDINGAN · 16 KOTA</span>
+    <span>⭐ BABAK 16 BESAR: 4–7 JULI 2026</span>
+    <span>🇦🇷 Argentina · 🇫🇷 Prancis · 🇪🇸 Spanyol · 🇧🇷 Brasil · 🇩🇪 Jerman merupakan favorit juara</span>
+    <span>⚽ FIFA WORLD CUP 2026 · USA · CANADA · MEXICO · 11 JUN – 19 JUL 2026</span>
+    <span>🏆 FINAL: 19 JULI 2026 · METLIFE STADIUM, NEW JERSEY</span>
+    <span>🌍 48 TIM · 104 PERTANDINGAN · 16 KOTA</span>
+    <span>⭐ BABAK 16 BESAR: 4–7 JULI 2026</span>
+    <span>🇦🇷 Argentina · 🇫🇷 Prancis · 🇪🇸 Spanyol · 🇧🇷 Brasil · 🇩🇪 Jerman merupakan favorit juara</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <img src="logo.avif" alt="FIFA World Cup 2026" class="logo-img" />
+      </div>
+      <div class="logo-text">
+        <h1>WORLD CUP 2026 PREDICTOR</h1>
+        <p>FIFA World Cup · USA · Canada · Mexico</p>
+      </div>
+    </div>
+    <nav>
+      <button class="active" onclick="showSection('dashboard')">🏠 Dashboard</button>
+      <button onclick="showSection('tebak-skor')">🎯 Tebak Skor</button>
+      <button onclick="showSection('bracket')">🏆 Bracket</button>
+      <button onclick="showSection('juara')">👑 Juara Dunia</button>
+      <button onclick="showSection('leaderboard')">📊 Leaderboard</button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ═══ DASHBOARD ═══ -->
+  <section id="dashboard" class="section active">
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card">
+        <div class="stat-num" id="statPredictions">0</div>
+        <div class="stat-label">Total Prediksi</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statPlayers">0</div>
+        <div class="stat-label">Pemain Aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statChampPreds">0</div>
+        <div class="stat-label">Tebak Juara</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Pertandingan 16 Besar</div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span>📅</span><h2>Jadwal Babak 16 Besar</h2>
+          </div>
+          <div class="card-body">
+            <div class="upcoming-list" id="upcomingList"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span>🔔</span><h2>Aktivitas Terbaru</h2>
+          </div>
+          <div class="card-body">
+            <div class="activity-feed" id="activityFeed">
+              <div class="empty-state"><div class="icon">📭</div><p>Belum ada aktivitas</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TEBAK SKOR ═══ -->
+  <section id="tebak-skor" class="section">
+    <div class="section-title">
+      <span style="font-size:1.8rem">🎯</span>
+      <div>
+        <h2>TEBAK SKOR</h2>
+        <p>Pilih pertandingan dan masukkan prediksi skor kamu</p>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterMatches('all', this)">Semua</button>
+      <button class="tab-btn" onclick="filterMatches('16Besar', this)">Babak 16 Besar</button>
+      <button class="tab-btn" onclick="filterMatches('Perempat', this)">Perempat Final</button>
+      <button class="tab-btn" onclick="filterMatches('Semi', this)">Semi Final</button>
+      <button class="tab-btn" onclick="filterMatches('Final', this)">Final</button>
+    </div>
+    <div class="matches-grid" id="matchesGrid"></div>
+  </section>
+
+  <!-- ═══ BRACKET ═══ -->
+  <section id="bracket" class="section">
+    <div class="section-title">
+      <span style="font-size:1.8rem">🏆</span>
+      <div>
+        <h2>BRACKET FASE GUGUR</h2>
+        <p>Klik tim untuk menentukan pemenang prediksi kamu</p>
+      </div>
+    </div>
+    <div style="margin-bottom:12px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-outline" onclick="resetBracket()">↺ Reset Bracket</button>
+      <button class="btn btn-gold" onclick="saveBracketPrediction()">💾 Simpan Prediksi Bracket</button>
+    </div>
+    <div class="card">
+      <div class="card-body" style="padding:16px">
+        <div class="bracket-container">
+          <div class="bracket-wrapper" id="bracketWrapper"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ JUARA DUNIA ═══ -->
+  <section id="juara" class="section">
+    <div class="card">
+      <div class="champion-hero">
+        <div class="trophy-icon">🏆</div>
+        <h2>TEBAK JUARA DUNIA 2026</h2>
+        <p>Siapa yang akan mengangkat trofi di MetLife Stadium, 19 Juli 2026?</p>
+      </div>
+      <div class="card-body">
+        <div class="champion-form">
+          <div class="form-group">
+            <label>NAMA KAMU</label>
+            <input type="text" id="champName" placeholder="Masukkan nama kamu..." />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.75rem; color:var(--gray); margin-bottom:8px; font-weight:600; letter-spacing:1px;">PILIH NEGARA JUARA</label>
+            <div class="selected-country" id="selectedCountryDisplay">
+              <span class="flag" id="selFlag"></span>
+              <div class="info">
+                <h3 id="selCountryName"></h3>
+                <p id="selCountryConf"></p>
+              </div>
+              <button class="btn btn-outline" style="padding:6px 12px;font-size:0.75rem;" onclick="clearCountrySelection()">✕ Ubah</button>
+            </div>
+            <div class="country-search-wrap" id="countrySearchWrap">
+              <input type="text" id="countrySearch" placeholder="🔍 Cari negara... (mis: Brasil, Spanyol)" oninput="filterCountries()" onfocus="openDropdown()" />
+              <div class="country-dropdown" id="countryDropdown"></div>
+            </div>
+          </div>
+          <button class="btn btn-gold btn-full" onclick="submitChampPrediction()">👑 Kirim Prediksi Juara</button>
+        </div>
+
+        <div style="margin-top:32px">
+          <div class="section-title">
+            <span>📋</span>
+            <div>
+              <h2 style="font-size:1.3rem">SEMUA PREDIKSI JUARA</h2>
+              <p>Daftar prediksi juara dari semua pemain</p>
+            </div>
+          </div>
+          <div id="championPredsList">
+            <div class="empty-state"><div class="icon">🔮</div><p>Belum ada prediksi juara. Jadilah yang pertama!</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LEADERBOARD ═══ -->
+  <section id="leaderboard" class="section">
+    <div class="section-title">
+      <span style="font-size:1.8rem">📊</span>
+      <div>
+        <h2>PAPAN PERINGKAT</h2>
+        <p>Skor poin otomatis berdasarkan akurasi prediksi</p>
+      </div>
+    </div>
+
+    <div class="stats-row" style="margin-bottom:16px">
+      <div class="stat-card" style="text-align:left">
+        <div style="font-size:0.7rem;color:var(--gold);font-weight:700;letter-spacing:1px;margin-bottom:8px">SISTEM POIN</div>
+        <div style="font-size:0.8rem;color:var(--gray);line-height:1.8">
+          🎯 Skor Tepat Persis → <b style="color:var(--gold)">3 poin</b><br>
+          ✅ Tebak Pemenang Benar → <b style="color:var(--teal)">1 poin</b><br>
+          👑 Juara Dunia Tepat → <b style="color:#FFD700">5 poin</b>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="lbTotalPlayers">0</div>
+        <div class="stat-label">Total Pemain</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="lbTotalPredictions">0</div>
+        <div class="stat-label">Total Prediksi</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body" style="padding:0">
+        <div id="leaderboardContent">
+          <div class="empty-state" style="padding:40px"><div class="icon">🏅</div><p>Belum ada data. Mulai buat prediksi!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- PREDICTION MODAL -->
+<div class="modal-overlay" id="predModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modalTitle">TEBAK SKOR</h3>
+    <p class="modal-subtitle" id="modalSubtitle"></p>
+    <div class="modal-teams" id="modalTeams"></div>
+    <div class="score-inputs">
+      <div class="score-input-wrap">
+        <label id="scoreLabel1">TIM 1</label>
+        <input type="number" id="score1" min="0" max="20" value="0" />
+      </div>
+      <div class="score-sep">:</div>
+      <div class="score-input-wrap">
+        <label id="scoreLabel2">TIM 2</label>
+        <input type="number" id="score2" min="0" max="20" value="0" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>NAMA KAMU</label>
+      <input type="text" id="predName" placeholder="Masukkan nama kamu..." />
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal()">Batal</button>
+      <button class="btn btn-gold" style="flex:2" onclick="submitPrediction()">💾 Simpan Prediksi</button>
+    </div>
+    <div id="existingPredictions" style="margin-top:16px;display:none">
+      <div style="font-size:0.7rem;color:var(--gray);font-weight:700;letter-spacing:1px;margin-bottom:8px">PREDIKSI SEBELUMNYA</div>
+      <div id="existingPredList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
